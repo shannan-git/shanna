@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hotel billing system</title>
+    <style>
+        *{
+            text-align: center;
+        }
+        h2{
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color: blanchedalmond;
+            background-color: indianred;
+            padding:  10px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+            margin: auto;
+        }
+        body{
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            padding: 10px;
+            background-image: url(133968410178584220.jpg);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            color:rgb(180, 30, 72) 
+
+        }
+        input,select{
+            padding: 10px;
+            margin-left: 10px;
+            background-color: burlywood;
+        }
+        button{
+            padding: 10px 20px;
+            background-color: darkgray;
+            color: aquamarine;
+            border: none;
+            border-radius: 4px;
+            cursor:pointer;
+
+        }
+        button:hover{
+            background-color: aquamarine;
+        }
+        pre{
+            background-color:azure;
+            padding: 5px;
+            border-radius: 4px;
+            text-align: center;
+            width: 300px;
+            margin: 15px auto;
+        }
+        label{
+            display: block;
+            margin: 2px auto;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-size: 25px;
+            font-style: normal;
+            background-position: center;
+
+        }
+    </style>
+</head>
+<body>
+    <h2>Hotel billing System</h2>
+
+    <label>Room type:
+        <select name=""id="roomType">
+            <option value="single">(rs.500/night)</option>
+        
+            <option value="double">(rs.1000/night)</option>
+
+            <option value="family">(rs.2500/night)</option>
+
+            <option value="suit">(rs.3500/night)</option>
+
+        </select>
+        </label>
+        <br><br>
+        <label for="">Number of nights:<input id="night" type="Number" value="1" min="1"></label><br><br>
+        <label for=""><input type="checkbox" id="breakfast">breakfast</label><br><br>
+        <label for=""><input type="checkbox" id="laundary">laundary</label><br><br>
+        <label for=""><input type="checkbox" id="transport">transport</label><br><br>
+        <label for=""><input type="checkbox" id="lunch">lunch</label><br><br>
+        <label for=""><input type="checkbox" id="pool">pool</label><br><br>
+        <button id="calculate">calculate</button>
+        <h3>invoice</h3>
+        <pre id="invoice"></pre>
+
+        <script>
+            const roomType=document.getElementById('roomType');
+            const nights=document.getElementById('nights');
+            const breakfast=document.getElementById('breakfast');
+            const laundary=document.getElementById('laundary');
+            const transport=document.getElementById('transport');
+            const calculate=document.getElementById('calculate');
+            const invoice=document.getElementById('invoice');
+            const roomPrice={
+                single:500,
+                double:1000,
+                family:2500,
+                suit:3500,
+            };
+            calculate.addEventListener('click',function(){
+                const n=Number(night.value);
+                if(Number.isNaN(n)||n<1){
+                    invoice.textContent='enter valid number of nights';
+                    return;
+                }
+                const selectRoom=roomType.value;
+                const roomRate=roomPrice[selectRoom];
+                const roomcost=roomRate*n;
+                const breakfastcost=breakfast.checked? 220*n:0;
+                const laundarycost=laundary.checked? 100:0;
+                const transportcost=transport.checked? 500.0:0;
+                const lunchcost=lunch.checked? 400*n:0;
+                const poolcost=pool.checked? 200*n:0;
+                const subtotal=roomcost+breakfastcost+laundarycost+transportcost+lunchcost+poolcost;
+
+                const Tax=Math.round(subtotal*0.12);
+
+                const grandtotal=subtotal+Tax;
+
+                let txt='******* HOTEL INVOICE *******\n\n';
+                txt+=`roomType:${selectRoom} @ ${roomRate}/night\n`;
+                txt+=`night:${n}\n`;
+                txt+=`Room cost: ${roomcost}\n\n`;
+                txt+=`breakfast: ${breakfastcost}\n`;
+                txt+=`tranport cost: ${transportcost}\n`;
+                txt+=`laundary: ${laundarycost}\n`;
+                txt+=`lunch: ${lunchcost}\n`;
+                txt+=`pool: ${poolcost}\n`;
+                txt+=`subtotal: ${subtotal}\n`;
+                txt+=`Tax: ${Tax}\n`;
+                txt+=` grand total: ${grandtotal}\n`;
+
+                invoice.textContent=txt;
+
+            });
+
+
+            
+        </script>
+        
+    </body>
+</html>
